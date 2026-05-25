@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+ * AI-MOS v2.0 — Soft UI / Material You design tokens
+ * Inspired by Google Health 2026 visual language.
+ * All values in HSL so Tailwind can opacity-modulate them.
+ * ============================================================ */
+
+@layer base {
+  :root {
+    /* ---- Neutral canvas (warm, calm, low contrast) ---- */
+    --background: 220 40% 98%;            /* page bg — barely-tinted off-white */
+    --foreground: 222 30% 14%;            /* primary text — deep slate */
+
+    --surface: 0 0% 100%;                 /* card surface */
+    --surface-container: 220 35% 96%;     /* slightly recessed group bg */
+    --surface-container-high: 220 30% 94%;
+    --surface-container-highest: 220 28% 91%;
+
+    /* ---- MD3 expressive palette (calming health-app green/teal) ---- */
+    --primary: 158 64% 38%;               /* vital green */
+    --primary-foreground: 0 0% 100%;
+    --primary-container: 158 70% 92%;
+
+    --secondary: 215 90% 56%;             /* info blue */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-container: 215 100% 95%;
+
+    --tertiary: 280 70% 60%;              /* soft violet for AI accents */
+    --tertiary-container: 280 80% 96%;
+
+    --success: 152 60% 42%;
+    --warning: 35 92% 55%;
+    --danger:  0 75% 58%;
+
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 12% 45%;
+
+    --outline: 220 18% 88%;
+    --ring: 158 64% 50%;
+
+    /* Subtle accents */
+    --subtle: 220 30% 96%;
+    --subtle-border: 220 18% 92%;
+
+    /* Type scale anchors — IBM Plex Sans Arabic for full i18n */
+    --font-sans: var(--font-ibm-plex-sans-arabic), "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: var(--font-ibm-plex-sans-arabic), system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 222 32% 8%;
+    --foreground: 220 20% 95%;
+
+    --surface: 222 30% 12%;
+    --surface-container: 222 28% 14%;
+    --surface-container-high: 222 26% 17%;
+    --surface-container-highest: 222 24% 20%;
+
+    --primary: 158 60% 55%;
+    --primary-foreground: 158 80% 8%;
+    --primary-container: 158 50% 22%;
+
+    --secondary: 215 85% 70%;
+    --secondary-foreground: 215 80% 10%;
+    --secondary-container: 215 60% 22%;
+
+    --tertiary: 280 70% 75%;
+    --tertiary-container: 280 50% 25%;
+
+    --muted: 222 20% 18%;
+    --muted-foreground: 220 12% 65%;
+    --outline: 222 18% 24%;
+    --ring: 158 60% 60%;
+
+    /* Dark subtle accents */
+    --subtle: 222 28% 14%;
+    --subtle-border: 222 18% 22%;
+  }
+
+  * {
+    border-color: hsl(var(--outline));
+  }
+
+  html,
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Calmer focus ring */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.35);
+    border-radius: 12px;
+  }
+}
+
+@layer components {
+  /* Centered narrow canvas (kept for marketing/auth pages) */
+  .app-canvas {
+    @apply mx-auto w-full max-w-5xl px-6 py-8 md:py-10;
+  }
+
+  /* Wide canvas for productivity surfaces (dashboard/kanban) */
+  .wide-canvas {
+    @apply mx-auto w-full max-w-[1600px] px-6 md:px-8 py-6 md:py-8;
+  }
+
+  /* Vital card: the heart of the Health-app aesthetic */
+  .vital-card {
+    @apply rounded-3xl bg-surface shadow-soft-md p-6 md:p-7
+           transition-shadow duration-300 hover:shadow-soft-lg;
+  }
+
+  .vital-card-muted {
+    @apply rounded-3xl bg-surface-container p-6 md:p-7;
+  }
+
+  /* Floating Kanban card */
+  .kanban-card {
+    @apply rounded-2xl bg-surface shadow-soft-sm p-4
+           transition-all duration-200
+           hover:shadow-soft-md hover:-translate-y-0.5
+           cursor-grab active:cursor-grabbing;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-pill
+           bg-primary-container text-primary px-3 py-1 text-xs font-medium;
+  }
+
+  /* Soft pastel status tags (Material You) */
+  .tag-todo {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-medium
+           bg-violet-50 text-violet-700;
+  }
+  .tag-progress {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-medium
+           bg-amber-50 text-amber-700;
+  }
+  .tag-review {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-medium
+           bg-sky-50 text-sky-700;
+  }
+  .tag-done {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-medium
+           bg-emerald-50 text-emerald-700;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium
+           text-muted-foreground transition-colors
+           hover:bg-surface-container hover:text-foreground;
+  }
+  .nav-item-active {
+    @apply bg-surface-high text-foreground shadow-soft-xs;
+  }
+
+  .metric-display {
+    @apply font-display text-5xl md:text-6xl font-semibold tracking-tight
+           text-foreground;
+  }
+
+  .metric-label {
+    @apply text-sm font-medium text-muted-foreground uppercase tracking-wider;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Smooth interaction transitions */
+  .transition-interactive {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  /* Loading skeleton using surface tokens */
+  .skeleton {
+    @apply animate-soft-pulse rounded-xl bg-surface-container;
+  }
+
+  /* Backdrop blur for floating surfaces */
+  .blur-nav {
+    @apply backdrop-blur-xl bg-background/80;
+  }
+}
